@@ -15,9 +15,9 @@ La propuesta original planteaba el despliegue 100% local, sin cuentas, dependenc
 
 | Documento | Enlace |
 | --------- | ------ |
-| sistema desplegado | pendiente |
 | informe final (PDF) | pendiente |
 | video de presentacion | pendiente |
+| sistema desplegado | https://outplay-imgh.onrender.com/ |
 | propuesta del trabajo | [`docs/propuesta.md`](docs/propuesta.md) |
 | arquitectura del proyecto | [`docs/arquitectura.md`](docs/arquitectura.md) |
 | listado de modulos | [`docs/modulos.md`](docs/modulos.md) |
@@ -126,6 +126,8 @@ Trabajo_Final_Barrios_Gerbino/
 ### Despliegue
 
 Como la etapa final pide hostear una parte, desplegamos el propio monitor: la pagina abre una terminal en el navegador conectada a una copia de la app que corre en un servidor, la misma que se usa en local. Asi el que entra con el link usa el sistema real sin instalar nada, y el proyecto sigue sin dependencias.
+
+El proyecto funciona en cualquier navegador desde este enlace: https://outplay-imgh.onrender.com/
 
 - **`web/servidor.mjs`** - un servidor `node:http` que corre `main.mjs` como proceso por cada visitante, manda su salida al navegador por SSE y le pasa las teclas que llegan por POST
 - **`web/sesion.mjs`** - la app corre en web, no en una terminal, asi que este modulo le pasa el tamaño de la ventana del navegador y le avisa cuando cambia

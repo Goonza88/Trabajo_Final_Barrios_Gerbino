@@ -11,19 +11,22 @@
     html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
     #pantalla {
       margin: 0; height: 100%; color: var(--fg); background: var(--bg);
-      font: 15px/1 ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+      font: 15px/1 "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", Menlo, Consolas, "Courier New", ui-monospace, monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+      letter-spacing: 0;
       white-space: pre; cursor: default; user-select: none;
     }
     #pantalla > div { height: 1em; }
     #aviso {
       position: fixed; inset: 0; display: grid; place-items: center; text-align: center;
-      font: 15px/1.6 ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+      font: 15px/1.6 "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", Menlo, Consolas, "Courier New", ui-monospace, monospace;
       color: var(--sec); background: var(--bg); white-space: pre-line;
     }
     #aviso[hidden] { display: none; }
     #nota {
       position: fixed; left: 50%; bottom: 1.5em; transform: translateX(-50%); padding: 0.4em 1em;
-      font: 15px/1.4 ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+      font: 15px/1.4 "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", Menlo, Consolas, "Courier New", ui-monospace, monospace;
       color: var(--fg); background: var(--bg); border: 1px solid var(--sec);
     }
     #nota[hidden] { display: none; }
