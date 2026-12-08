@@ -7,26 +7,35 @@
   <title>Outplay - Web Terminal</title>
 
   <style>
+    @font-face {
+      font-family: "Departure Mono";
+      src: url("departure-mono.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
     :root { --fg: #f0efe7; --bg: #0b1014; --sec: #62798b; }
     html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
     #pantalla {
       margin: 0; height: 100%; color: var(--fg); background: var(--bg);
-      font: 15px/1 "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", Menlo, Consolas, "Courier New", ui-monospace, monospace;
+      font: 15px/1 "Departure Mono", "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", Menlo, Consolas, "Courier New", ui-monospace, monospace;
       font-variant-ligatures: none;
       font-feature-settings: "liga" 0, "calt" 0;
+      font-kerning: none;
+      font-synthesis: none;
       letter-spacing: 0;
       white-space: pre; cursor: default; user-select: none;
     }
-    #pantalla > div { height: 1em; }
+    #pantalla > div { height: 1em; line-height: 1em; white-space: pre; }
     #aviso {
       position: fixed; inset: 0; display: grid; place-items: center; text-align: center;
-      font: 15px/1.6 "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", Menlo, Consolas, "Courier New", ui-monospace, monospace;
+      font: 15px/1.6 "Departure Mono", "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", Menlo, Consolas, "Courier New", ui-monospace, monospace;
       color: var(--sec); background: var(--bg); white-space: pre-line;
     }
     #aviso[hidden] { display: none; }
     #nota {
       position: fixed; left: 50%; bottom: 1.5em; transform: translateX(-50%); padding: 0.4em 1em;
-      font: 15px/1.4 "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", Menlo, Consolas, "Courier New", ui-monospace, monospace;
+      font: 15px/1.4 "Departure Mono", "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", Menlo, Consolas, "Courier New", ui-monospace, monospace;
       color: var(--fg); background: var(--bg); border: 1px solid var(--sec);
     }
     #nota[hidden] { display: none; }

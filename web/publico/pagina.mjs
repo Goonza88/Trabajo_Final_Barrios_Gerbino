@@ -15,27 +15,42 @@ let filas = [];
 let cola = Promise.resolve();
 let pintado = false;
 let boton = null;
+let medida = { ancho: 9, alto: 15 };
 
 const PEDIR_BASE = '7701;descargar-base';
 
 // medida de una celda con la fuente del navegador
 function celda() {
   const prueba = document.createElement('div');
-  prueba.textContent = 'M'.repeat(50);
+  prueba.style.position = 'absolute';
+  prueba.style.visibility = 'hidden';
+  prueba.style.whiteSpace = 'pre';
   prueba.style.display = 'inline-block';
+  prueba.textContent = '─'.repeat(100);
   pre.append(prueba);
   const { width, height } = prueba.getBoundingClientRect();
   prueba.remove();
-  return { ancho: width / 50, alto: height };
+  return { ancho: width / 100, alto: Math.max(1, height) };
+}
+
+function aplicarMedida() {
+  medida = celda();
+  pre.style.setProperty('--cw', medida.ancho + 'px');
+  pre.style.setProperty('--ch', medida.alto + 'px');
 }
 
 function tamano() {
-  const { ancho, alto } = celda();
+  const { ancho, alto } = medida;
   return { cols: Math.max(20, Math.floor(innerWidth / ancho)), rows: Math.max(8, Math.floor(innerHeight / alto)) };
 }
 
 function armarFilas() {
-  filas = Array.from({ length: pantalla.rows }, () => document.createElement('div'));
+  filas = Array.from({ length: pantalla.rows }, () => {
+    const fila = document.createElement('div');
+    fila.style.height = 'var(--ch)';
+    fila.style.lineHeight = 'var(--ch)';
+    return fila;
+  });
   pre.replaceChildren(...filas);
 }
 
@@ -45,10 +60,18 @@ function pedirPintado() {
   requestAnimationFrame(() => {
     pintado = false;
     for (const r of pantalla.tomarSucias()) {
-      filas[r].replaceChildren(...pantalla.tramos(r).map(({ texto, estilo }) => {
+      filas[r].replaceChildren(...pantalla.tramos(r).map(({ texto, estilo, celdas }) => {
         const span = document.createElement('span');
         span.textContent = texto;
-        Object.assign(span.style, estiloCss(estilo, colores));
+        Object.assign(span.style, estiloCss(estilo, colores), {
+          display: 'inline-block',
+          width: `calc(var(--cw) * ${celdas})`,
+          height: 'var(--ch)',
+          lineHeight: 'var(--ch)',
+          overflow: 'visible',
+          verticalAlign: 'top',
+          whiteSpace: 'pre',
+        });
         return span;
       }));
     }
@@ -68,6 +91,7 @@ function enviar(ruta, cuerpo, extra = '') {
 }
 
 function conectar() {
+  aplicarMedida();
   const { cols, rows } = tamano();
   pantalla = new Pantalla(cols, rows);
   armarFilas();
@@ -168,8 +192,14 @@ addEventListener('resize', () => {
   clearTimeout(espera);
   espera = setTimeout(() => {
     if (!pantalla) return;
+    aplicarMedida();
     const { cols, rows } = tamano();
-    if (cols === pantalla.cols && rows === pantalla.rows) return;
+    if (cols === pantalla.cols && rows === pantalla.rows) {
+      armarFilas();
+      pantalla.redimensionar(cols, rows);
+      pedirPintado();
+      return;
+    }
     pantalla.redimensionar(cols, rows);
     armarFilas();
     pedirPintado();

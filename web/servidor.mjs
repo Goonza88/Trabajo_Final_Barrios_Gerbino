@@ -19,6 +19,7 @@ const ARCHIVOS = {
   '/': [path.join(WEB, 'publico/index.html'), 'text/html; charset=utf-8'],
   '/pagina.mjs': [path.join(WEB, 'publico/pagina.mjs'), JS],
   '/terminal.mjs': [path.join(WEB, 'publico/terminal.mjs'), JS],
+  '/departure-mono.woff2': [path.join(WEB, 'publico/departure-mono.woff2'), 'font/woff2'],
   '/backend/terminal/ansi.mjs': [path.join(RAIZ, 'backend/terminal/ansi.mjs'), JS],
 };
 

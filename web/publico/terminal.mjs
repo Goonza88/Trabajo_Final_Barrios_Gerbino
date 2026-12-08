@@ -55,8 +55,12 @@ export class Pantalla {
     const tramos = [];
     for (const { c, e } of this.celdas[r]) {
       const ultimo = tramos.at(-1);
-      if (ultimo?.estilo === e) ultimo.texto += c;
-      else tramos.push({ texto: c, estilo: e });
+      if (ultimo?.estilo === e) {
+        ultimo.texto += c;
+        ultimo.celdas++;
+      } else {
+        tramos.push({ texto: c, estilo: e, celdas: 1 });
+      }
     }
     return tramos;
   }

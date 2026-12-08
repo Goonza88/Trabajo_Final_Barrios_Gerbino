@@ -26,8 +26,9 @@ test('la pantalla junta los escapes cortados entre mensajes y arma tramos por es
   pantalla.escribir('\x1b[38;2;1;2');
   pantalla.escribir(';3m\x1b[1mab\x1b[0mc');
   const [primero, segundo] = pantalla.tramos(0);
-  assert.deepEqual(primero, { texto: 'ab', estilo: { fg: 'rgb(1,2,3)', bold: true } });
+  assert.deepEqual(primero, { texto: 'ab', estilo: { fg: 'rgb(1,2,3)', bold: true }, celdas: 2 });
   assert.equal(segundo.texto, 'c' + ' '.repeat(5));
+  assert.equal(segundo.celdas, 6);
   assert.deepEqual(estiloCss({ fg: 'red', reverse: true }, { fg: 'white', bg: 'black' }), { color: 'black', background: 'red' });
 });
 
