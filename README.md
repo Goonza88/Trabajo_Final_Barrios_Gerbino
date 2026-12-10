@@ -15,9 +15,9 @@ La propuesta original planteaba el despliegue 100% local, sin cuentas, dependenc
 
 | Documento | Enlace |
 | --------- | ------ |
-| informe final (PDF) | pendiente |
-| video de presentacion | pendiente |
-| sistema desplegado | https://outplay-imgh.onrender.com/ |
+| informe final (PDF) | [Informe](https://github.com/Goonza88/Trabajo_Final_Barrios_Gerbino/blob/main/informe-final.pdf) |
+| video de presentacion | [Video](https://drive.google.com/drive/folders/1sGoT4g0ysONT8ftWtsM84SAX8MvtSChj) |
+| sistema desplegado | [Deploy](https://outplay-imgh.onrender.com/) |
 | propuesta del trabajo | [`docs/propuesta.md`](docs/propuesta.md) |
 | arquitectura del proyecto | [`docs/arquitectura.md`](docs/arquitectura.md) |
 | listado de modulos | [`docs/modulos.md`](docs/modulos.md) |
